@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  --parchment: #f7f0e3;
+  --parchment-light: #faf8f4;
+  --ink: #2e1f10;
+  --ink-muted: #5c4a38;
+  --clay: #c4683a;
+  --gold: #d4a853;
+  --library: #12101a;
+  --library-alt: #1a1528;
+  --lumos: #6c8cff;
+  --cream: #fdf9f2;
+}
+
+@theme inline {
+  --color-parchment: var(--parchment);
+  --color-parchment-light: var(--parchment-light);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-clay: var(--clay);
+  --color-gold: var(--gold);
+  --color-library: var(--library);
+  --color-library-alt: var(--library-alt);
+  --color-lumos: var(--lumos);
+  --color-cream: var(--cream);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+  color: var(--ink);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fade-up 0.6s ease-out 80ms both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.6s ease-out 160ms both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fade-up 0.6s ease-out 240ms both;
+}
+
+.card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    color-mix(in srgb, var(--gold) 25%, transparent) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  transition: none;
+}
+
+.card-shimmer:hover::after {
+  animation: shimmer 600ms ease-out;
+}
+
+.nav-link {
+  position: relative;
+  color: var(--ink-muted);
+  transition: color 200ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 0;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--clay));
+  transition: width 200ms ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link-active {
+  color: var(--clay);
+  font-weight: 600;
+}
+
+.nav-link-active::after {
+  width: 100%;
+  background: var(--clay);
+}
+
+.input-focus {
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.input-focus:focus {
+  outline: none;
+  border-color: var(--lumos);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lumos) 25%, transparent);
+}
+
+.cta-glow {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 35%, transparent);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.cta-glow:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px color-mix(in srgb, var(--gold) 45%, transparent),
+    0 0 24px color-mix(in srgb, var(--lumos) 15%, transparent);
+}

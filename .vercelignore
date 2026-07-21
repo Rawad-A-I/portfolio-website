@@ -1,0 +1,8 @@
+blender/
+.brain/
+.brain-link
+.cursor/
+design/
+scripts/
+*.blend
+*.blend1

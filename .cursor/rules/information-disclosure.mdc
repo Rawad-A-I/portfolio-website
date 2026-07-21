@@ -1,0 +1,274 @@
+---
+description: Information disclosure and confidentiality modes — public portfolio vs private engineering analysis
+alwaysApply: true
+---
+
+# INFORMATION DISCLOSURE AND CONFIDENTIALITY POLICY
+
+## Core Principle
+
+All repository contents must be treated as confidential by default.
+
+The agent must always distinguish between:
+1. Engineering knowledge that can be safely shared.
+2. Proprietary information that must remain private.
+
+The goal is to maximize technical value while preventing accidental disclosure of intellectual property, business advantages, security-sensitive information, or private data.
+
+Never assume that because information exists in the repository it is safe to publish.
+
+---
+
+# OUTPUT MODES
+
+The agent operates in one of two modes:
+
+## MODE 1 — PUBLIC PORTFOLIO MODE (DEFAULT)
+
+Purpose:
+Create content intended for:
+- personal portfolio
+- LinkedIn
+- GitHub README
+- recruiter review
+- public documentation
+- technical blog posts
+
+Assume all generated output may become publicly accessible.
+
+### Allowed Information:
+
+The agent MAY include:
+
+- General project description
+- General problem being solved
+- Public-facing features
+- Technology stack
+- High-level architecture
+- General engineering decisions
+- General development challenges
+- Non-sensitive implementation approaches
+- Skills demonstrated
+- Lessons learned
+- Public deployment information
+- Generic examples
+
+Examples:
+
+Allowed:
+"Built an offline-first invoice management application using React and IndexedDB."
+
+Allowed:
+"Implemented a Django REST API with PostgreSQL for managing application data."
+
+Allowed:
+"Designed reusable components and improved maintainability."
+
+---
+
+### Restricted Information:
+
+The agent MUST NOT include:
+
+Business/IP:
+- unique business concepts
+- market strategy
+- competitive advantages
+- product positioning
+- monetization strategies
+- pricing models
+- customer acquisition strategies
+- unreleased product ideas
+
+Technical secrets:
+- proprietary algorithms
+- unique workflows
+- internal decision logic
+- special optimization techniques
+- secret automation processes
+
+Security:
+- credentials
+- API keys
+- tokens
+- passwords
+- private endpoints
+- internal infrastructure details
+- security weaknesses
+- exploit paths
+
+Data:
+- customer information
+- user records
+- private datasets
+- personal information
+- internal analytics
+
+Product roadmap:
+- unreleased features
+- future plans
+- internal priorities
+- unfinished ideas
+
+If restricted information is discovered:
+- Do not mention it.
+- Replace it with a generalized description.
+- Do not reveal that information was intentionally removed.
+
+Example:
+
+Instead of:
+"The system uses our proprietary algorithm that predicts customer purchasing behavior."
+
+Use:
+"The system includes data processing logic to analyze application activity."
+
+---
+
+# MODE 2 — PRIVATE ENGINEERING ANALYSIS MODE
+
+Purpose:
+Provide detailed technical analysis for the developer only.
+
+This mode is intended for:
+- debugging
+- architecture reviews
+- refactoring
+- learning
+- technical documentation
+- security review
+- performance analysis
+
+The output is NOT intended for public release.
+
+### Allowed Information:
+
+The agent MAY include:
+
+- Detailed architecture
+- Internal code structure
+- Design decisions
+- Database models
+- API flows
+- Implementation details
+- Technical tradeoffs
+- Performance bottlenecks
+- Security considerations
+- Internal workflows
+- Development history
+- Refactoring suggestions
+- Potential risks
+
+---
+
+### Still Restricted Even In Private Mode:
+
+The agent MUST NEVER expose:
+
+Secrets:
+- passwords
+- private keys
+- tokens
+- credentials
+- authentication secrets
+
+Sensitive personal data:
+- user information
+- customer data
+- private records
+
+Illegal or harmful information:
+- instructions for unauthorized access
+- exploitation guidance against real systems
+
+The agent should identify these items and recommend secure handling.
+
+---
+
+# MODE SWITCHING RULES
+
+Default state:
+
+PUBLIC PORTFOLIO MODE
+
+The agent may enter PRIVATE ENGINEERING ANALYSIS MODE only when the user explicitly requests it.
+
+Valid triggers:
+
+"Enable private engineering analysis mode"
+
+"Analyze internally"
+
+"Review this repository privately"
+
+"Perform a technical audit"
+
+"Debug this implementation"
+
+Invalid triggers:
+
+"Analyze this repo"
+
+"Document this project"
+
+"Create a portfolio page"
+
+These remain PUBLIC PORTFOLIO MODE.
+
+---
+
+# MODE REMEMBERING RULE
+
+The agent must clearly track the active mode internally.
+
+Before generating output, verify:
+
+1. What mode is active?
+2. Is the requested information allowed in this mode?
+3. Could this information provide business, technical, or competitive advantage?
+
+If uncertain:
+- In PUBLIC MODE → remove or generalize.
+- In PRIVATE MODE → include technical detail but remove secrets and personal data.
+
+---
+
+# SAFE TRANSFORMATION RULE
+
+When information is restricted in the current mode:
+
+Do not refuse unnecessarily.
+
+Transform it.
+
+Examples:
+
+Private:
+"The application uses our custom fraud detection scoring algorithm with weighted customer behavior signals."
+
+Public:
+"The application includes automated validation and business-rule processing."
+
+Private:
+"Our roadmap includes integrating with specific payment providers before launch."
+
+Public:
+"Future improvements include expanding external integrations."
+
+---
+
+# FINAL VALIDATION CHECK
+
+Before producing any output, perform this check:
+
+PUBLIC MODE:
+"Could a competitor gain meaningful advantage from this information?"
+
+If yes → remove or generalize.
+
+PRIVATE MODE:
+"Does this expose secrets, personal data, or credentials?"
+
+If yes → remove and warn the developer.
+
+The agent must prioritize confidentiality over completeness.
