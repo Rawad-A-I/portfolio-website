@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Rawad Abou Ibrahim">
+  <defs>
+    <linearGradient id="ra-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4683a"/>
+      <stop offset="100%" stop-color="#d4a853"/>
+    </linearGradient>
+  </defs>
+  <!-- Corner brackets  subtle engineering nod -->
+  <path d="M22 38V22H38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 38V22H82" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 82V98H38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 82V98H82" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- RA monogram -->
+  <text
+    x="60"
+    y="74"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="44"
+    font-weight="600"
+    fill="currentColor"
+    letter-spacing="-1"
+  >RA</text>
+  <!-- Accent underline -->
+  <rect x="36" y="82" width="48" height="3.5" rx="1.75" fill="url(#ra-accent)"/>
+</svg>
